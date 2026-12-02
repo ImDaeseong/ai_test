@@ -33,6 +33,7 @@ PORT = 5350
 
 app = Flask(__name__)
 logger = logging.getLogger(__name__)
+_PAID_CALL_LOCK = threading.Lock()
 
 
 def _gpt_image_prompt(content: str) -> str:
@@ -187,18 +188,27 @@ def api_generate_panel(song_name: str, panel_key: str):
     if not load_openai_api_key():
         return jsonify({"error": "OpenAI API 키를 불러오지 못했습니다. ai_agent/keyinfo/keys.env를 확인하세요."}), 400
     try:
-        check_limit()
-        image_bytes, usage = ImageClient().generate(prompt)
-        image_dir = panel_file.parent / panel_key
-        image_dir.mkdir(exist_ok=True)
-        (image_dir / "image.png").write_bytes(image_bytes)
-        record_call(usage)
+        with _PAID_CALL_LOCK:
+            check_limit()
+            client = ImageClient()
+            image_bytes, usage = client.generate(prompt)
+            record_call(usage, model=client.model)
+            image_dir = panel_file.parent / panel_key
+            image_dir.mkdir(exist_ok=True)
+            _write_image_atomic(image_dir / "image.png", image_bytes)
     except BudgetExceededError as exc:
         return jsonify({"error": str(exc)}), 400
     except Exception as exc:
         logger.exception("panel image generation failed (panel=%s)", panel_key)
         return jsonify({"error": f"image generation failed ({type(exc).__name__})"}), 502
     return jsonify({"ok": True, "image": f"panels/{panel_key}/image.png"})
+
+
+def _write_image_atomic(path: Path, payload: bytes) -> None:
+    """Replace a generated image only after its temporary file is complete."""
+    temporary_path = path.with_name(f".{path.name}.tmp")
+    temporary_path.write_bytes(payload)
+    temporary_path.replace(path)
 
 
 HTML = """<!DOCTYPE html>

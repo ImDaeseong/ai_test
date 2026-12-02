@@ -27,7 +27,7 @@ OpenAI Images API를 직접 호출하며, 호출 횟수 가드와 비밀정보 �
 
 ### 직접 이미지 생성 설정
 
-- 기본 모델: `gpt-image-2` (`OPENAI_IMAGE_MODEL`로 명시적 버전 교체 가능)
+- 기본 모델: `gpt-image-2.6-flare` (`OPENAI_IMAGE_MODEL`로 명시적 버전 교체 가능)
 - 기본 품질: `medium` (`OPENAI_IMAGE_QUALITY`: `low`, `medium`, `high`)
 - 유료 호출은 자동 재시도하지 않으며 성공한 호출만 월별 가드에 기록한다.
 
@@ -115,7 +115,7 @@ type:    wide / medium / closeup / silhouette / detail / crowd / atmosphere / te
 ## 가사 연결
 [해당 가사 또는 인스트루멘탈 설명]
 
-## GPT Image (gpt-image-2)
+## GPT Image (gpt-image-2.6-flare)
 [프롬프트]
 
 ## Nijijourney (--niji 7)

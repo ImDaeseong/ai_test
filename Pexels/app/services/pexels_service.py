@@ -21,19 +21,31 @@ class PexelsService:
         if not self.api_key:
             raise RuntimeError("PEXELS_API_KEY is missing.")
 
+        query = build_search_query(scene)
         cache_file = self._cache_file(scene)
         if cache_file.exists():
             results = json.loads(cache_file.read_text(encoding="utf-8"))
         else:
-            results = self._search(scene.search_keywords, scene.orientation)
+            results = self._search(query, scene.orientation)
             if results.get("videos"):
                 cache_file.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
         videos = results.get("videos", [])
         if not videos:
-            fallback = " ".join(scene.search_keywords.split()[:2]) or scene.scene
-            results = self._search(fallback, scene.orientation)
-            videos = results.get("videos", [])
+            fallback_queries = [
+                scene.search_keywords,
+                " ".join(scene.search_keywords.split()[:2]) or scene.scene,
+            ]
+            attempted = {query.casefold()}
+            for fallback in fallback_queries:
+                key = fallback.casefold()
+                if key in attempted:
+                    continue
+                attempted.add(key)
+                results = self._search(fallback, scene.orientation)
+                videos = results.get("videos", [])
+                if videos:
+                    break
         if not videos:
             raise RuntimeError(f"No Pexels videos found for '{scene.search_keywords}'.")
         return max(videos, key=lambda item: score_video(item, scene))
@@ -49,8 +61,20 @@ class PexelsService:
 
     def _cache_file(self, scene: Scene) -> Path:
         settings.ensure_storage()
-        name = safe_slug(f"{scene.orientation}_{scene.search_keywords}")[:120]
+        name = safe_slug(f"{scene.orientation}_{build_search_query(scene)}")[:120]
         return settings.cache_dir / f"pexels_{name}.json"
+
+
+def build_search_query(scene: Scene) -> str:
+    """Add project-wide searchable anchors without replacing the scene subject."""
+    parts = [scene.search_keywords]
+    if scene.visual_dna:
+        existing = scene.search_keywords.casefold()
+        parts.extend(
+            anchor for anchor in scene.visual_dna.search_anchors
+            if anchor.casefold() not in existing
+        )
+    return " ".join(parts)
 
 
 def select_best_file(video: dict) -> dict:

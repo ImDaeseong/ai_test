@@ -39,10 +39,31 @@ FFmpeg must be installed and available in `PATH`.
 
 Gemini scene planning uses JSON structured output and treats lyrics/script text as
 untrusted source material rather than instructions. The default stable model is
-`gemini-2.5-flash`; set `GEMINI_MODEL` to test a newer stable model before changing
+`gemini-3.5-flash-lite`; set `GEMINI_MODEL` to test another stable model before changing
 the project baseline. Only timeouts, transport failures, HTTP 429, and HTTP 5xx
 responses are retried. Provider response bodies and API keys are not surfaced in
 saved project errors.
+
+## Visual search DNA
+
+Gemini now defines one Visual search DNA before it plans individual scenes. The
+shared contract records era, palette, lens language, lighting, camera motion,
+surface texture, and two or three short English search anchors. Each Pexels query
+keeps the scene subject first and appends those anchors, so changing locations or
+actions does not discard the video's overall photographic grammar.
+
+If the precise DNA query returns no clips, the search relaxes in bounded steps:
+first to the original scene keywords and then to their first two terms. Empty
+results are still not cached. This improves continuity without turning decorative
+style words into a hard failure.
+
+This project selects existing stock footage; it does not create exclusive imagery
+or guarantee that clips share the same camera, color grade, era, people, or rights
+status. Review the downloaded sequence, replace visibly inconsistent clips, apply
+one final color grade in editing, and confirm the Pexels license for the intended
+release. The search DNA is a consistency aid, not proof of originality.
+
+Current Gemini model reference: https://ai.google.dev/gemini-api/docs/models
 
 ## Developer Tools
 
@@ -75,4 +96,4 @@ Use it to run tests, validate data, generate without opening the browser, or cle
 | app/services/ffmpeg_service.py:1 | import logging 및 logger = logging.getLogger(__name__) 추가 |
 
 ### 테스트
-- pytest 23/23 통과
+- `python -B -m pytest tests -q`로 현재 회귀 검사를 실행한다.

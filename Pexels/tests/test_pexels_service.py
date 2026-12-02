@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from app.models.scene import Scene
-from app.services.pexels_service import PexelsService, score_video, select_best_file
+from app.models.scene import Scene, VisualSearchDNA
+from app.services.pexels_service import PexelsService, build_search_query, score_video, select_best_file
 
 
 def test_select_best_file_prefers_resolution():
@@ -59,3 +59,43 @@ def test_score_video_rewards_landscape_orientation():
     portrait = {"width": 1080, "height": 1920, "duration": 5}
     landscape = {"width": 1920, "height": 1080, "duration": 5}
     assert score_video(landscape, scene) > score_video(portrait, scene)
+
+
+def test_search_uses_shared_visual_dna_then_relaxes_to_scene_subject(tmp_path: Path, monkeypatch):
+    scene = Scene(
+        scene="person walking through a city",
+        search_keywords="person walking city",
+        mood="quiet",
+        camera="wide",
+        orientation="landscape",
+        duration=5,
+        visual_dna=VisualSearchDNA(
+            era="late 1990s",
+            palette="muted amber and petrol blue",
+            lens="35mm documentary lens",
+            lighting="soft overcast daylight",
+            motion="slow handheld drift",
+            texture="subtle 16mm grain",
+            search_anchors=["vintage film", "soft natural light"],
+        ),
+    )
+    service = PexelsService(api_key="test-key")
+    calls = []
+
+    def fake_search(query, orientation):
+        calls.append((query, orientation))
+        if len(calls) == 1:
+            return {"videos": []}
+        return {"videos": [{"id": 7, "width": 1920, "height": 1080, "duration": 5}]}
+
+    monkeypatch.setattr(service, "_cache_file", lambda _: tmp_path / "query.json")
+    monkeypatch.setattr(service, "_search", fake_search)
+
+    result = service.search_best_video(scene)
+
+    assert build_search_query(scene) == "person walking city vintage film soft natural light"
+    assert calls == [
+        ("person walking city vintage film soft natural light", "landscape"),
+        ("person walking city", "landscape"),
+    ]
+    assert result["id"] == 7

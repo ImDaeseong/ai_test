@@ -1,5 +1,5 @@
 from app.models.response import GenerateVideoResponse
-from app.models.scene import SceneWithVideo
+from app.models.scene import SceneWithVideo, VisualSearchDNA
 from app.services.data_input_service import DataAssets
 from app.services.html_report_service import HtmlReportService
 
@@ -24,6 +24,15 @@ def test_multi_report_contains_both_outputs(tmp_path):
                 orientation="landscape",
                 duration=5,
                 processed_file=str(tmp_path / "land_scene.mp4"),
+                visual_dna=VisualSearchDNA(
+                    era="late 1990s",
+                    palette="muted amber and petrol blue",
+                    lens="35mm documentary lens",
+                    lighting="soft overcast daylight",
+                    motion="slow handheld drift",
+                    texture="subtle 16mm grain",
+                    search_anchors=["vintage film", "soft natural light"],
+                ),
             )
         ],
     )
@@ -54,3 +63,6 @@ def test_multi_report_contains_both_outputs(tmp_path):
     assert "ratio-landscape" in content
     assert "ratio-portrait" in content
     assert "넓은 장면" in content
+    assert "Visual search DNA" in content
+    assert "late 1990s" in content
+    assert "wide vintage film soft natural light" in content

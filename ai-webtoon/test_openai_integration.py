@@ -36,7 +36,7 @@ def test_image_client_disables_retry_and_decodes_png(mock_openai):
         api_key="test-key", timeout=image_client.IMAGE_TIMEOUT_SECONDS, max_retries=0
     )
     sdk.images.generate.assert_called_once_with(
-        model="gpt-image-2",
+        model="gpt-image-2.6-flare",
         prompt="prompt",
         size="1536x1024",
         quality="medium",
@@ -49,13 +49,13 @@ def test_image_client_allows_explicit_model_and_low_cost_quality(mock_openai, mo
     sdk = MagicMock()
     sdk.images.generate.return_value = _response(b"png")
     mock_openai.return_value = sdk
-    monkeypatch.setenv("OPENAI_IMAGE_MODEL", "gpt-image-2-2026-04-21")
+    monkeypatch.setenv("OPENAI_IMAGE_MODEL", "gpt-image-2.6-sunburst")
     monkeypatch.setenv("OPENAI_IMAGE_QUALITY", "low")
 
     image_client.ImageClient(api_key="test-key").generate("prompt")
 
     sdk.images.generate.assert_called_once_with(
-        model="gpt-image-2-2026-04-21",
+        model="gpt-image-2.6-sunburst",
         prompt="prompt",
         size="1536x1024",
         quality="low",
@@ -78,16 +78,18 @@ def test_missing_key_fails_before_network(monkeypatch):
 def test_budget_log_excludes_prompt_and_key(tmp_path):
     budget_guard.record_call(
         {"total_tokens": 4, "prompt": "private", "api_key": "secret"},
+        model="gpt-image-2.6-sunburst",
         logs_dir=tmp_path,
     )
     record = json.loads(next(tmp_path.glob("*.jsonl")).read_text(encoding="utf-8"))
+    assert record["model"] == "gpt-image-2.6-sunburst"
     assert record["usage"] == {"total_tokens": 4}
     assert "private" not in json.dumps(record)
     assert "secret" not in json.dumps(record)
 
 
 def test_budget_limit_blocks_next_call(tmp_path):
-    budget_guard.record_call({}, logs_dir=tmp_path)
+    budget_guard.record_call({}, model="gpt-image-2.6-flare", logs_dir=tmp_path)
     with pytest.raises(budget_guard.BudgetExceededError):
         budget_guard.check_limit(logs_dir=tmp_path, limit=1)
 
@@ -96,14 +98,27 @@ def test_generate_route_saves_image_and_records_success(tmp_path, monkeypatch):
     panel_dir = tmp_path / "song" / "panels"
     panel_dir.mkdir(parents=True)
     panel = panel_dir / "panel_001_intro_wide.md"
-    panel.write_text("## GPT Image (gpt-image-2)\n```text\npaint this panel\n```\n", encoding="utf-8")
+    panel.write_text("## GPT Image (gpt-image-2.6-flare)\n```text\npaint this panel\n```\n", encoding="utf-8")
     monkeypatch.setattr(web_app, "OUTPUT_DIR", tmp_path)
 
+    events = []
+
+    class TrackingLock:
+        def __enter__(self):
+            events.append("lock-enter")
+
+        def __exit__(self, exc_type, exc, traceback):
+            events.append("lock-exit")
+
     client = MagicMock()
-    client.generate.return_value = (b"png-bytes", {"total_tokens": 9})
+    client.model = "gpt-image-2.6-sunburst"
+    client.generate.side_effect = lambda prompt: (
+        events.append("generate") or (b"png-bytes", {"total_tokens": 9})
+    )
     with patch.object(web_app, "ImageClient", return_value=client), \
-         patch.object(web_app, "check_limit") as check_limit, \
-         patch.object(web_app, "record_call") as record_call:
+         patch.object(web_app, "_PAID_CALL_LOCK", TrackingLock()), \
+         patch.object(web_app, "check_limit", side_effect=lambda: events.append("check")) as check_limit, \
+         patch.object(web_app, "record_call", side_effect=lambda *args, **kwargs: events.append("record")) as record_call:
         response = web_app.app.test_client().post(
             "/api/song/song/panel/panel_001_intro_wide/generate"
         )
@@ -112,7 +127,28 @@ def test_generate_route_saves_image_and_records_success(tmp_path, monkeypatch):
     assert (panel_dir / "panel_001_intro_wide" / "image.png").read_bytes() == b"png-bytes"
     check_limit.assert_called_once_with()
     client.generate.assert_called_once_with("paint this panel")
-    record_call.assert_called_once_with({"total_tokens": 9})
+    record_call.assert_called_once_with(
+        {"total_tokens": 9}, model="gpt-image-2.6-sunburst"
+    )
+    assert events == ["lock-enter", "check", "generate", "record", "lock-exit"]
+
+
+def test_atomic_image_write_preserves_existing_file_until_replace(tmp_path, monkeypatch):
+    image_path = tmp_path / "image.png"
+    image_path.write_bytes(b"previous")
+    original_write_bytes = Path.write_bytes
+
+    def interrupted_write(path, payload):
+        if path.name == ".image.png.tmp":
+            original_write_bytes(path, b"partial")
+            raise OSError("simulated interruption")
+        return original_write_bytes(path, payload)
+
+    monkeypatch.setattr(Path, "write_bytes", interrupted_write)
+    with pytest.raises(OSError, match="simulated interruption"):
+        web_app._write_image_atomic(image_path, b"replacement")
+
+    assert image_path.read_bytes() == b"previous"
 
 
 def test_generate_route_hides_provider_error_details(tmp_path, monkeypatch):
@@ -159,11 +195,12 @@ def test_generate_route_loads_shared_key_at_request_time(tmp_path, monkeypatch):
     monkeypatch.setattr(web_app, "OUTPUT_DIR", tmp_path)
     load_key = MagicMock(return_value=True)
     client = MagicMock()
+    client.model = "gpt-image-2.6-flare"
     client.generate.return_value = (b"png", {})
     monkeypatch.setattr(web_app, "load_openai_api_key", load_key)
     monkeypatch.setattr(web_app, "ImageClient", lambda: client)
     monkeypatch.setattr(web_app, "check_limit", lambda: None)
-    monkeypatch.setattr(web_app, "record_call", lambda usage: None)
+    monkeypatch.setattr(web_app, "record_call", lambda usage, *, model: None)
 
     response = web_app.app.test_client().post(
         "/api/song/song/panel/panel_001_intro_wide/generate"
@@ -275,5 +312,19 @@ def test_api_panel_done_rejects_traversal_write(tmp_path, monkeypatch):
 
 
 def test_prompt_parser_accepts_production_heading_and_unicode_dash():
-    content = "## GPT Image (gpt-image-2) — 1792x1024\r\n\r\n```\r\npaint this panel\r\n```\r\n"
+    content = "## GPT Image (gpt-image-2.6-flare) — 1536x1024\r\n\r\n```\r\npaint this panel\r\n```\r\n"
     assert web_app._gpt_image_prompt(content) == "paint this panel"
+
+
+def test_documented_image_sizes_match_runtime_contract():
+    root = Path(__file__).parent
+    platforms = json.loads((root / "configs" / "platforms.json").read_text(encoding="utf-8"))
+    gpt_image = platforms["platforms"]["gpt_image"]
+    assert gpt_image["size_options"] == ["1024x1024", "1536x1024", "1024x1536"]
+    assert gpt_image["recommended_size"] == image_client.IMAGE_SIZE
+    for relative_path in (
+        "main.py",
+        "README.md",
+        "reference/00_master_reference_prompt.md",
+    ):
+        assert "1792x1024" not in (root / relative_path).read_text(encoding="utf-8")

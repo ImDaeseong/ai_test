@@ -13,7 +13,7 @@ load_dotenv()
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str | None = os.getenv("GEMINI_API_KEY")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     pexels_api_key: str | None = os.getenv("PEXELS_API_KEY")
     output_dir: Path = Path(os.getenv("OUTPUT_DIR", "storage/output"))
     raw_video_dir: Path = Path(os.getenv("RAW_VIDEO_DIR", "storage/raw_videos"))

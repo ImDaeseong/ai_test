@@ -7,7 +7,7 @@
 > **2026-06-07 기준 — 212곡 전체 검증 PASS(212/212, 아래 "검증 현황" 참고).**
 
 웹 UI의 내장 이미지 생성은 OpenAI Images API를 직접 호출합니다. 기본값은
-`gpt-image-2`, `1536x1024`, `medium`이며 `OPENAI_IMAGE_MODEL`과
+`gpt-image-2.6-flare`, `1536x1024`, `medium`이며 `OPENAI_IMAGE_MODEL`과
 `OPENAI_IMAGE_QUALITY`(`low`/`medium`/`high`)로 명시적으로 바꿀 수 있습니다.
 유료 요청은 중복 과금을 피하기 위해 자동 재시도하지 않습니다.
 
@@ -58,7 +58,7 @@ python main.py create-all --input-dir input --force
 ai-webtoon/
 ├── main.py                   ← 핵심 엔진 (파싱 → 스타일 선택 → 패널 생성 → 검증)
 ├── web_app.py                ← 패널 뷰어와 OpenAI 이미지 생성 API (포트 5350)
-├── image_client.py           ← gpt-image-2 호출 어댑터
+├── image_client.py           ← gpt-image-2.6-flare 호출 어댑터
 ├── budget_guard.py           ← 월별 유료 호출 횟수 제한·사용량 기록
 ├── run_all.bat               ← input/ 전체 일괄 처리 + summarize-all
 ├── 실행_web.bat              ← 독립 웹 뷰어 실행
@@ -206,7 +206,7 @@ python main.py summarize-all --input-dir input --output-dir output
 ## 가사 연결
 [해당 섹션 가사 또는 Instrumental 설명]
 
-## GPT Image (gpt-image-2) — 1792x1024   ← ai_multi_agent 자동 생성에 사용
+## GPT Image (gpt-image-2.6-flare) — 1536x1024   ← ai_multi_agent 자동 생성에 사용
 [프롬프트] ... Do not add any text, letters, numbers, watermarks, logos, or UI overlays to the image.
 
 ## Nijijourney (--niji 7)   ← 캐릭터 고정 블록 포함
@@ -231,7 +231,7 @@ python main.py summarize-all --input-dir input --output-dir output
 - 웹 앱은 `../ai_agent/keyinfo/keys.env`에서 `OPENAI_API_KEY`만 프로세스 환경변수로 읽습니다. 키 원문을 이 프로젝트에 복사하거나 로그에 출력하지 않습니다.
 - 패널 카드 클릭 → GPT/Niji/FLUX.1/Gemini 탭 → 프롬프트 복사
 - 수동으로 AI 도구에 붙여넣어 이미지 생성
-- `OPENAI_API_KEY`가 설정된 경우 `이미지 생성` 버튼 → `gpt-image-2` 호출
+- `OPENAI_API_KEY`가 설정된 경우 `이미지 생성` 버튼 → `gpt-image-2.6-flare` 호출
 - 결과: `output/[곡명]/panels/[패널]/image.png`
 - 키가 없어도 프롬프트 조회와 복사는 정상 동작
 - 월 100회 로컬 호출 한도를 넘으면 유료 호출 전에 차단

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.models.response import GenerateVideoResponse
 from app.services.data_input_service import DataAssets
+from app.services.pexels_service import build_search_query
 
 
 class HtmlReportService:
@@ -36,6 +37,14 @@ class HtmlReportService:
             "scene_count": len(result.scenes),
             "youtube_profile": "MP4, H.264 High Profile, yuv420p, 30fps, AAC 48kHz, faststart",
         }
+        visual_dna = next((scene.visual_dna for scene in result.scenes if scene.visual_dna), None)
+        visual_dna_section = ""
+        if visual_dna:
+            visual_dna_section = (
+                "<h3>Visual search DNA</h3><pre>"
+                + html.escape(json.dumps(visual_dna.model_dump(), ensure_ascii=False, indent=2))
+                + "</pre>"
+            )
         scene_cards = "\n".join(
             f"""
             <article class="scene-card">
@@ -51,6 +60,8 @@ class HtmlReportService:
                   <dd>{html.escape(scene.scene)}</dd>
                   <dt>Keywords</dt>
                   <dd>{html.escape(scene.search_keywords)}</dd>
+                  <dt>Effective Pexels query</dt>
+                  <dd>{html.escape(build_search_query(scene))}</dd>
                   <dt>Mood</dt>
                   <dd>{html.escape(scene.mood)}</dd>
                   <dt>Camera</dt>
@@ -71,6 +82,7 @@ class HtmlReportService:
         <section>
           <h2>Summary</h2>
           <pre>{html.escape(json.dumps(metadata, ensure_ascii=False, indent=2))}</pre>
+          {visual_dna_section}
         </section>
         <section>
           <h2>Scene Videos</h2>

@@ -35,7 +35,9 @@ def check_limit(*, logs_dir: Path = LOGS_DIR, limit: int = DEFAULT_MONTHLY_CALL_
         raise BudgetExceededError(f"monthly image limit reached ({used}/{limit})")
 
 
-def record_call(usage: dict[str, Any], *, logs_dir: Path = LOGS_DIR) -> None:
+def record_call(
+    usage: dict[str, Any], *, model: str, logs_dir: Path = LOGS_DIR
+) -> None:
     """Record one successful call without prompts, responses, or credentials."""
     safe_usage = {
         key: value for key, value in usage.items()
@@ -44,7 +46,7 @@ def record_call(usage: dict[str, Any], *, logs_dir: Path = LOGS_DIR) -> None:
     }
     entry = {
         "timestamp": dt.datetime.now().isoformat(), "provider": "openai",
-        "model": "gpt-image-2", "mode": "webtoon_panel", "usage": safe_usage,
+        "model": model, "mode": "webtoon_panel", "usage": safe_usage,
     }
     logs_dir.mkdir(exist_ok=True)
     with _log_path(logs_dir).open("a", encoding="utf-8") as handle:

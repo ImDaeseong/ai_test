@@ -12,7 +12,7 @@
 
 > 이 이미지 하나가 모든 패널의 기준이 된다. 가장 공을 들여 생성할 것.
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors, large circular hollow eye sockets with neon magenta inner glow, chubby rounded body proportions, clean friendly original character design.
@@ -51,7 +51,7 @@ A simple rounded Western cartoon illustration of an original fantasy skeleton mu
 
 > 감정 표현이 가장 많은 캐릭터. 눈구멍 빛의 강도로 감정을 표현.
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors, original character design.
@@ -71,7 +71,7 @@ simple rounded Western cartoon style, original skeleton vocalist close-up, simpl
 
 ## 03 — 기타리스트 단독
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors, original character design.
@@ -85,7 +85,7 @@ Thick bold black outlines. Flat bright colors, no gradients. Original character 
 
 ## 04 — 베이시스트 단독
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors, original character design.
@@ -101,7 +101,7 @@ Thick bold black outlines. Flat bright colors, no gradients. Original character 
 
 > 달과 무대 세계관을 고정하는 배경 레퍼런스.
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors.
@@ -123,7 +123,7 @@ simple rounded Western cartoon style, colorful cyberpunk concert stage wide shot
 
 > 배경에 위치해 전체 밴드 샷에서 작게 보이는 경우가 많음. 단독 레퍼런스로 디테일 고정.
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright cel colors, original character design.
@@ -151,7 +151,7 @@ A simple rounded Western cartoon illustration of an original skeleton drummer se
 
 > 무대 앞 관객 실루엣. 공연 규모감과 에너지 표현용.
 
-### GPT Image (gpt-image-2) — 1792x1024
+### GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 Simple rounded Western cartoon style, thick bold black outlines, flat bright colors.

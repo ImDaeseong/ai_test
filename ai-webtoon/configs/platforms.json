@@ -3,7 +3,7 @@
 
   "platforms": {
     "gpt_image": {
-      "name": "GPT Image (gpt-image-2)",
+      "name": "GPT Image (gpt-image-2.6-flare)",
       "prompt_style": "descriptive_sentence",
       "language": "english",
       "word_range": { "min": 40, "max": 80 },
@@ -19,8 +19,8 @@
         "가중치 문법(:1.2 등) 금지",
         "한국어 혼용 금지"
       ],
-      "size_options": ["1024x1024", "1792x1024", "1024x1792"],
-      "recommended_size": "1792x1024",
+      "size_options": ["1024x1024", "1536x1024", "1024x1536"],
+      "recommended_size": "1536x1024",
       "template": "{style_anchor}, {character_block}, {panel_composition}, {lyric_atmosphere}, safe concert performance scene, no text, no watermark"
     },
 

@@ -30,3 +30,5 @@ Production workflow:
 - After each scene image is approved, use that scene image as the primary image-to-video input with the matching video prompt.
 - When possible, include the model sheet as a secondary reference during video generation to protect character identity.
 
+Visual DNA: graphite-and-ink animation cel on matte black paper with translucent crimson acetate fracture overlays; near-black field, crimson character identity, cyber-pink prop signal, silver-white edge accent; angular off-axis composition with one quiet negative-space zone; visible paper tooth, silver scratch lines, acetate dust, and slight ink misregistration; one split fracture line recurring as the signature motif. Anti-defaults: no generic 35 mm film look, no teal-orange grade, no shallow-depth bokeh, no glossy 3D anime surface, no lens flare, no centered hero portrait.
+

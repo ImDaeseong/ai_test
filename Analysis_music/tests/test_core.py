@@ -25,6 +25,7 @@ import pytest
 # Helpers imported from the project
 # ---------------------------------------------------------------------------
 from analyzer.suno_parser import LyricsSection, SunoParser, SunoPromptData
+from generators.visual_gen import VisualGenerator, _THEME_VISUAL_DNA
 
 
 # ===========================================================================
@@ -416,3 +417,42 @@ class TestAppHelpers:
 
     def test_valid_job_id_special_chars(self):
         assert self._valid_job_id("a1b2c3g4") is False  # 'g' not hex
+
+
+class TestAlbumArtVisualDNA:
+    """Protect theme-specific material fingerprints from generic prompt drift."""
+
+    @pytest.fixture
+    def song(self):
+        return SunoPromptData(
+            title="Synthetic Fixture",
+            genre=["pop"],
+            mood=["reflective"],
+        )
+
+    def test_every_theme_has_a_unique_visual_dna(self):
+        assert len(_THEME_VISUAL_DNA) == 16
+        assert len(set(_THEME_VISUAL_DNA.values())) == len(_THEME_VISUAL_DNA)
+
+    @pytest.mark.parametrize("theme", sorted(_THEME_VISUAL_DNA))
+    def test_album_prompt_exposes_visual_dna_and_anti_defaults(self, song, theme):
+        prompt = VisualGenerator()._album_art_prompt(
+            song,
+            theme,
+            ["signal", "distance"],
+            ["cobalt", "bone", "vermilion"],
+        )
+
+        for label in (
+            "Visual medium:",
+            "Palette roles:",
+            "Composition grammar:",
+            "Surface character:",
+            "Signature motif:",
+            "Anti-defaults:",
+        ):
+            assert label in prompt
+
+        lowered = prompt.lower()
+        for generic_default in ("ultra-detailed", "professional album cover photography", "--style raw"):
+            assert generic_default not in lowered

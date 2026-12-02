@@ -39,6 +39,33 @@ _TAG_THEME_RULES: list[tuple[frozenset, str]] = [
 ]
 
 
+# Each theme must remain recognizable without its subject or title. Palette is
+# supplied separately so these fields focus on material and composition.
+_THEME_VISUAL_DNA: dict[str, tuple[str, str, str, str]] = {
+    "Cyberpunk Dark": ("etched black aluminum with red electroluminescent traces", "low horizon with an off-axis subject and a deep empty field", "scratched anodized grain", "one broken-circuit scar"),
+    "Cyberpunk Neon": ("translucent acrylic collage with fluorescent edge ink", "diagonal modular panels that never center the subject", "prismatic fingerprints and hard-cut edges", "offset luminous squares"),
+    "Emotional Cinematic": ("cotton-rag photo transfer with diluted indigo wash", "small lower-third subject with sixty-five percent negative space", "feathered emulsion edges", "one interrupted horizon line"),
+    "Romantic Soft": ("pressed petals embedded in matte gouache", "two forms held in a loose orbit", "deckled paper and dry-brush gaps", "a paired arc"),
+    "Melancholic Noir": ("silver-gelatin contact sheet with hand-cut masks", "vertical frames separated by narrow black gutters", "chemical blooms and uneven borders", "a repeated window slit"),
+    "Urban Cinematic": ("three-ink screen print on recycled newsprint", "overhead map-like crop with a strong diagonal route", "coarse halftone and folded paper", "a hand-marked route notch"),
+    "Minimalist": ("blind emboss with one spot-color ink", "strict one-third grid and one deliberately empty quadrant", "uncoated paper tooth", "a single corner notch"),
+    "Vibrant Pop": ("die-cut vinyl sticker collage", "off-center radial burst with overlapping flat silhouettes", "visible cut edges and tiny registration gaps", "a repeating capsule shape"),
+    "Color-Saturated Artistic": ("pigment monotype pulled from a scratched plate", "serpentine color mass crossing a quiet margin", "scraped paint ridges and plate pressure marks", "one dense color knot"),
+    "High Energy Dynamic": ("torn concert-flyer silkscreen", "aggressive diagonal crop with forms exiting two edges", "rough ink flood and paper tears", "a recurring zigzag cut"),
+    "Atmospheric Moody": ("cyanotype washed by rainwater", "very low horizon beneath a broad weather field", "water stains and soft paper buckling", "three vertical rain tracks"),
+    "Nocturnal Urban": ("black linocut with sparse metallic foil", "narrow canyon composition with compressed depth", "rough carved channels", "small foil window squares"),
+    "Dreamlike Surreal": ("glass-plate photogram with translucent paper objects", "floating vertical stack with inconsistent scale", "emulsion blooms and contact shadows", "a duplicated shadow"),
+    "Natural Organic": ("pressed-plant lumen print", "asymmetric botanical border around an open center", "leaf veins and sun-faded fiber", "one incomplete growth ring"),
+    "Futuristic Sci-Fi": ("matte white ceramic relief with cobalt circuitry", "offset isometric modules around a void", "powdery ceramic surface and precise grooves", "a dotted orbital path"),
+    "Retro Vintage": ("woven textile patchwork with printed labels", "four-block album grid with one rotated panel", "thread fray and faded dye", "a repeating chevron seam"),
+}
+
+_ALBUM_ART_ANTI_DEFAULTS = (
+    "no generic cinematic 35mm look, no teal-orange grade, no shallow-depth bokeh, "
+    "no centered hero pose, no glossy AI surface, no text, no logo"
+)
+
+
 @dataclass
 class VisualOutput:
     theme: str
@@ -156,51 +183,19 @@ class VisualGenerator:
         kw_str = ", ".join(keywords[:6])
         colors = ", ".join(palette[:3])
 
-        theme_descs = {
-            "Cyberpunk Dark":
-                "dark cyberpunk cityscape, neon holographic glitch effects, ultra-detailed dystopian aesthetic",
-            "Cyberpunk Neon":
-                "neon-soaked cyberpunk city, vibrant electric colors, futuristic hologram overlays, lens flare",
-            "Emotional Cinematic":
-                "cinematic emotional scene, soft bokeh background, dramatic lighting, single subject focus",
-            "Romantic Soft":
-                "soft pastel romantic scene, warm golden hour light, delicate floral elements, dreamy atmosphere",
-            "Melancholic Noir":
-                "noir aesthetic, rain-soaked streets at night, monochromatic blue tones, lone figure silhouette",
-            "Urban Cinematic":
-                "urban rooftop at golden hour, city skyline bokeh, cinematic wide shot, street art elements",
-            "Minimalist":
-                "ultra-clean minimalist composition, single bold color accent, negative space, geometric shapes",
-            "Vibrant Pop":
-                "vibrant bold pop art aesthetic, saturated colors, dynamic composition, energetic visual rhythm",
-            "Color-Saturated Artistic":
-                "hyper-saturated color explosion, abstract paint splashes, artistic chaos, vivid pigment",
-            "High Energy Dynamic":
-                "explosive high-energy performance, dynamic light show, stage fog, crowd energy, peak moment freeze frame",
-            "Atmospheric Moody":
-                "atmospheric rain scene, moody blue-grey tones, reflections on wet pavement, cinematic wide angle",
-            "Nocturnal Urban":
-                "urban nightscape, city lights reflection, lone figure in darkness, high contrast dramatic lighting",
-            "Dreamlike Surreal":
-                "surreal dream sequence, double exposure, ethereal glow, floating elements, soft prismatic light",
-            "Natural Organic":
-                "organic natural setting, golden sunlight through trees, raw earth textures, authentic outdoor atmosphere",
-            "Futuristic Sci-Fi":
-                "futuristic sci-fi aesthetic, holographic interfaces, space-age technology, ultra-clean lines, zero gravity",
-            "Retro Vintage":
-                "retro vintage aesthetic, film grain, warm analog tones, nostalgic photography style, 70s-80s palette",
-        }
-        desc = theme_descs.get(theme, "moody cinematic album cover, professional photography")
+        medium, composition, surface, motif = _THEME_VISUAL_DNA.get(
+            theme,
+            ("two-ink relief print on uncoated paper", "off-center subject with a broad quiet margin", "visible paper tooth", "one broken line"),
+        )
 
         return (
-            f"Album cover art, {genre_str} music, {mood_str} mood. "
-            f"{desc}. "
-            f"Color palette: {colors}. "
+            f"Square album cover for {genre_str} music with a {mood_str} mood. "
+            f"Visual medium: {medium}. "
+            f"Palette roles: {colors}; first color is the field, second is the subject, third is the accent. "
+            f"Composition grammar: {composition}. "
+            f"Surface character: {surface}. Signature motif: {motif}. "
             f"Visual elements inspired by: {kw_str}. "
-            f"Korean artist aesthetic, high-end music production, "
-            f"square format (1:1), 4K resolution, ultra-detailed, "
-            f"professional album cover photography, cinematic lighting. "
-            f"--ar 1:1 --q 2 --style raw"
+            f"Anti-defaults: {_ALBUM_ART_ANTI_DEFAULTS}."
         )
 
     def _video_scenes(

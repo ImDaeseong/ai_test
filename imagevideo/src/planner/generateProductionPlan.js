@@ -24,6 +24,15 @@ const DEFAULTS = {
   fps: 30
 };
 
+const VISUAL_DNA = {
+  mediumMaterial: 'torn thermal-paper strips layered with translucent acetate blocks',
+  shapeLanguage: 'horizontal waveform bands interrupted by one sharp vertical cut',
+  compositionGrammar: 'asymmetric band layout with the center 80% kept quiet for lyric typography',
+  surfaceCharacter: 'paper fibers, scan lines, and slight registration drift',
+  signatureMotif: 'one clipped timecode notch repeated at changing scales',
+  antiDefaults: 'no generic cinematic 35mm look, no teal-orange grade, no shallow-depth bokeh, no realistic hero portrait, no glossy AI gradient background'
+};
+
 async function main() {
   try {
     const args = parseArgs(process.argv.slice(2));
@@ -145,6 +154,7 @@ export function createProductionPlan(input, options = {}) {
       global_mood: mood,
       genre,
       color_palette: colorPalette,
+      visual_dna: VISUAL_DNA,
       lighting_style: lightingStyle,
       font_style: fontStyle,
       text_safe_area: 'Keep primary lyric text inside the center 80% width and 75% height.'
@@ -318,7 +328,13 @@ function buildImagePrompt(lyric, mood, genre, visualStyle, colorPalette) {
     `${mood} mood`,
     `${genre} energy`,
     visualStyle,
-    `palette of ${colorPalette.join(', ')}`,
+    `Visual medium/material: ${VISUAL_DNA.mediumMaterial}`,
+    `Palette roles: ${colorPalette[0]} field, ${colorPalette[1]} lyric echo, ${colorPalette[2]} accent`,
+    `Shape language: ${VISUAL_DNA.shapeLanguage}`,
+    `Composition grammar: ${VISUAL_DNA.compositionGrammar}`,
+    `Surface character: ${VISUAL_DNA.surfaceCharacter}`,
+    `Signature motif: ${VISUAL_DNA.signatureMotif}`,
+    `Anti-defaults: ${VISUAL_DNA.antiDefaults}`,
     'no artist imitation, no recognizable copyrighted media, leave clean space for large readable typography'
   ].join(', ');
 }

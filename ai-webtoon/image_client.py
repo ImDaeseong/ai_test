@@ -8,7 +8,7 @@ from typing import Any
 
 from openai import OpenAI
 
-MODEL = "gpt-image-2"
+MODEL = "gpt-image-2.6-flare"
 IMAGE_SIZE = "1536x1024"
 IMAGE_QUALITY = "medium"
 IMAGE_TIMEOUT_SECONDS = 120.0

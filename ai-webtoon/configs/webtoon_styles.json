@@ -18,7 +18,7 @@
     "cute_manhwa": {
       "name": "Cute Cartoon Manhwa",
       "description": "귀엽고 발랄한 cartoon 웹툰 스타일. 두꺼운 외곽선, 플랫 밝은 색, 통통한 캐릭터 비율. 기본 스타일.",
-      "prompt_anchor": "simple rounded cartoon webtoon style, thick bold black outlines, flat bright cel colors, large round hollow eye sockets with neon magenta inner glow, chubby rounded character proportions, clean friendly character design, vivid neon magenta accent pop colors, cheerful comic panel composition, original skeleton cartoon characters",
+      "prompt_anchor": "matte newsprint cartoon webtoon, visible paper tooth and slightly uneven black ink, thick bold rounded outlines, flat bright cel colors, large round hollow eye sockets with neon magenta inner glow, chubby rounded character proportions, clean friendly character design, one offset panel-border notch, cheerful open composition, original skeleton cartoon characters; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "charming and funny original skeleton cartoon characters — friendly and approachable",
       "line_weight": "thick bold black outlines, consistent line weight",
       "color_mode": "flat bright cel colors, no gradients on characters, neon magenta accents",
@@ -33,7 +33,7 @@
     "cute_action": {
       "name": "Cute Action Cartoon",
       "description": "에너지 넘치는 귀여운 액션 cartoon. 과장된 속도선, 통통한 캐릭터가 역동적으로 움직임. 빠른 곡에 적합.",
-      "prompt_anchor": "energetic simple cartoon action style, thick bold black outlines, flat vivid colors, chubby rounded skeleton characters rocking out with exaggerated comic motion, speed lines and energy burst effects, bold pop art colors, dynamic tilted panel angles, neon magenta spark effects, lively original skeleton cartoon band",
+      "prompt_anchor": "rough concert-flyer screen print on torn stock, visible registration gaps and ink flood, thick bold black outlines, flat vivid colors, chubby rounded skeleton characters rocking out with exaggerated comic motion, speed lines and zigzag cut marks, dynamic tilted panel angles, neon magenta spark effects, lively original skeleton cartoon band; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "hyper-energetic chubby cartoon skeletons having the best time ever",
       "line_weight": "thick bold dynamic outlines, expressive energetic strokes",
       "color_mode": "high contrast vivid flat colors, neon magenta energy flashes, bright pop accents",
@@ -48,7 +48,7 @@
     "cute_pop": {
       "name": "Cute Pop Cartoon",
       "description": "밝고 통통 튀는 팝 cartoon 스타일. 밝은 색감, 반짝이는 포인트 이펙트, 친근한 캐릭터.",
-      "prompt_anchor": "bubbly cute cartoon pop style, thick rounded black outlines, bright vivid flat colors, round chubby skeleton characters with sparkling star and heart effects around glowing hollow eye sockets, clean cheerful comic panel, bright background with simple colorful shapes, playful original cartoon skeleton band",
+      "prompt_anchor": "die-cut vinyl sticker collage, visible cut edges and tiny overlap gaps, thick rounded black outlines, bright vivid flat colors, round chubby skeleton characters with sparkling star and heart effects around glowing hollow eye sockets, off-center radial composition, simple colorful shapes, one repeating capsule motif, playful original cartoon skeleton band; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "friendly pop-star cartoon skeletons with sparkle charm",
       "line_weight": "thick clean rounded outlines",
       "color_mode": "bright flat colors, neon magenta pop accents, sparkle star effects",
@@ -63,7 +63,7 @@
     "cute_emotional": {
       "name": "Cute Emotional Cartoon",
       "description": "감성적이고 따뜻한 귀여운 cartoon 스타일. 부드러운 색감, 눈물 한 방울, 여백으로 감정 표현. 발라드에 적합.",
-      "prompt_anchor": "soft heartfelt cute cartoon style, thick rounded black outlines slightly thinner than action style, flat warm-toned colors, round chubby skeleton characters with large gentle glowing hollow eye sockets, simple teardrop sparkle effects, warm neon magenta soft glow, calm intimate comic panel composition, original skeleton cartoon characters in emotional moment",
+      "prompt_anchor": "soft gouache on deckled cotton paper, dry-brush gaps and feathered color edges, medium rounded outlines, flat warm-toned colors, round chubby skeleton characters with large gentle glowing hollow eye sockets, simple teardrop sparkle effects, small lower-third figures with generous negative space, one paired-arc motif, original skeleton cartoon characters in an emotional moment; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "gentle and warmhearted chubby cartoon skeletons — emotionally expressive through simple shapes",
       "line_weight": "medium-thick rounded outlines, slightly softer than default",
       "color_mode": "warm flat tones with gentle neon magenta glow, no harsh contrasts",
@@ -78,7 +78,7 @@
     "cute_dramatic": {
       "name": "Cute Dramatic Cartoon",
       "description": "드라마틱하지만 귀여운 cartoon 스타일. 흑백 베이스 + 네온 포인트, 통통한 캐릭터로 무게감 있게 표현.",
-      "prompt_anchor": "cute dramatic cartoon style, thick bold black outlines, monochrome flat ink base with single neon magenta color highlight, round chubby skeleton characters in intense emotional pose, deep simple flat shadow with soft edges on characters, graphic dark panel composition with kawaii character contrast, original skeleton cartoon characters being dramatically adorable",
+      "prompt_anchor": "black linocut on uncoated paper with one neon-magenta foil stamp, rough carved channels and hard ink edges, thick bold outlines, round chubby skeleton characters in intense emotional pose, compressed off-axis composition with a repeated narrow window slit, original skeleton cartoon characters being dramatically adorable; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "dramatically cute — chubby cartoon skeletons being intense in an endearingly funny way",
       "line_weight": "thick bold outlines, dramatic weight variation for emphasis",
       "color_mode": "monochrome dark flat base with single neon magenta highlight spot",
@@ -93,7 +93,7 @@
     "telephone-signal-pop": {
       "name": "Telephone Signal Pop Cartoon",
       "description": "Telephone-signal-pop custom cartoon style with warm phone-signal pulse, ajaeng lead shimmer, spacious calm, and a gentle uplifting hook.",
-      "prompt_anchor": "warm telephone-signal-pop cartoon style, thick rounded black outlines, flat warm cel colors, chubby rounded skeleton characters surrounded by soft telephone pulse rings, tiny signal-wave sparkle effects, subtle ajaeng string shimmer trails, spacious gentle comic panel composition, warm neon magenta and amber glow accents, original cartoon skeleton band",
+      "prompt_anchor": "translucent vellum collage with warm screen-printed signal rings, visible paper fibers and layered semi-transparent edges, thick rounded black outlines, flat warm cel colors, chubby rounded skeleton characters, tiny signal-wave sparkle effects, subtle ajaeng string shimmer trails, wide asymmetric composition with one broken signal line, warm neon magenta and amber accents, original cartoon skeleton band; no generic 35mm film look, no bokeh, no glossy AI skin, no centered hero portrait",
       "character_feel": "gentle chubby cartoon skeletons following a warm distant signal, hopeful and softly rhythmic",
       "line_weight": "medium-thick rounded outlines with soft pulse accents",
       "color_mode": "warm flat colors, amber signal glow, gentle neon magenta highlights, no harsh contrast",

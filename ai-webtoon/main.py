@@ -629,7 +629,7 @@ def build_panel_prompt(
 
 ---
 
-## GPT Image (gpt-image-2) — 1792x1024
+## GPT Image (gpt-image-2.6-flare) — 1536x1024
 
 ```
 {gpt}
